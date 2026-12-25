@@ -88,3 +88,11 @@ Each run has a parent trace. Keep provider/model, native input and output tokens
 The first screen shows one intent, attempt count and distinct committed receipts. Selecting a retry highlights the two aliases side by side. The lower panel separates the Sentry trace link, supplier evidence, and replay outcome. Empty states name the missing evidence. Use graphite, ivory and amber with text and shape cues. Make each step accessible without animation.
 
 Build in order: instrumentation smoke test, isolated simulator, durable dispatch, three policies, read-only finding view, replay study, independent evidence check, submission materials. Stop before publication if the tracing requirement is unmet.
+
+## Quality Engine V2 · optional verification
+
+Preserve T01–T12. Vary delivery, acknowledgement loss, restart, delayed lookup, lookup outage, key expiry, revision change and repeated receipt notification. A flag may be masked by an earlier event. Record observed effects separately. Check the independent ledger for duplicates, false confirmations and holds. The faulty policy is an injected control.
+
+Use a pinned [Quality Engine](https://github.com/hibi89/IL-LABS-Quality-Engine/tree/1fe661d13bad958cc5a2d41b6db4788e0ecdbf70) as an offline planner. No runtime dependency. The ordinary regression suite runs without QE. Keep policy 7 as the engine default. The [W07 study](https://github.com/hibi89/IL-LABS-Quality-Engine/blob/1fe661d13bad958cc5a2d41b6db4788e0ecdbf70/docs/QE-W07.md) does not establish a general advantage for M.
+
+Compare BASE pairwise with M under eight exploration calls per arm plus up to four confirmation calls. BASE here is distinct from policy 7. Audit each plan before use. Record rejected plans, actual calls, rows, coverage changes and replay evidence. A causal replay changes one variable from a fixed starting state. Never count coverage as detected defects. Missing engine, invalid plan or missing oracle leaves extra validation unverified.
