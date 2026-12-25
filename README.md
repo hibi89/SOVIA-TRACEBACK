@@ -1,4 +1,15 @@
 # SOVIA TRACEBACK
+
+## Confirmed scope · 2026-12-25
+
+One approved order produces two receipts after a lost reply. Compare a new key, key reuse and reconciliation.
+
+**Verification plan.** Keep T01–T12. QE explores combinations of transport faults. ML may rank investigations once independent histories exist.
+
+**Evidence still needed.** Match a real Sentry trace to model usage, tool calls and supplier receipts. Verify missing telemetry separately.
+
+[Design](docs/BLUEPRINT.md) · [Portfolio](https://github.com/hibi89/hackathon-command-center-2026/blob/main/projects/SOVIA.md) · [ML protocol](https://github.com/hibi89/IL-LABS-SOVIA/blob/main/docs/ML-ANALYSIS.md)
+
 **The Cost of a Second Try** · IL LABS · Sentry Agent Tracing Challenge
 
 > The supplier saved the order. The agent heard nothing. What did the retry change?
