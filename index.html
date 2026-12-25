@@ -1,0 +1,125 @@
+<!doctype html><html lang="en"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>TRACEBACK — Purchase investigation</title>
+<style>
+*{box-sizing:border-box}body{margin:0;background:#111113;color:#f7f4ee;font:15px Arial,sans-serif;--o:#ff7846;--line:1px solid #ffffff24}main,header{width:min(1150px,91vw);margin:auto}header,.row,nav,.policy,summary{display:flex;align-items:center;justify-content:space-between;gap:12px}header{height:76px;border-bottom:var(--line)}strong{font-size:18px;letter-spacing:-.6px}small,.tag,label,summary,select,b,footer{font:12px Consolas,monospace;letter-spacing:.06em;text-transform:uppercase;color:#b2b1b6}strong i{color:var(--o);font:bold 24px Arial;letter-spacing:-5px;margin-right:14px}b{color:var(--o)}nav{margin:32px 0 12px;flex-wrap:wrap}select,button{color:inherit;background:#202024;border:var(--line);padding:12px;cursor:pointer;border-radius:6px;font-size:14px;text-transform:none;letter-spacing:0}button:hover,select:hover{border-color:var(--o)}h1{font-size:clamp(42px,6.3vw,84px);letter-spacing:-.068em;line-height:1;margin:26px 0 16px;font-weight:600}em{font-family:Georgia,serif;font-weight:400;color:var(--o);letter-spacing:-.052em}p{color:#bcbab8;font-size:17px;line-height:1.5;margin:0 0 30px}.policy{justify-content:start;gap:0;border-bottom:var(--line)}.policy button{flex:1;text-align:left;border:none;border-bottom:3px solid transparent;background:none;border-radius:0;color:#aeacaa;padding:16px 4px;font-size:16px}.policy button[aria-pressed=true]{border-color:var(--o);color:white}.policy b{margin-right:14px}.grid{display:grid;grid-template-columns:2fr 1fr;margin:22px 0;gap:16px}.scope{background:radial-gradient(ellipse at 68% 56%,#42291f55,transparent 52%),radial-gradient(#ffffff17 .85px,transparent 1px) 0 0/14px 14px,#1a1a1d;border:var(--line);padding:24px;border-radius:12px;display:flex;flex-direction:column;justify-content:space-between}.paper{background:#f3efe6;color:#1b1a19;padding:25px;border-radius:10px;position:relative}.paper small{color:#55514a}.paper .row{border-bottom:1px dashed #b9b5ae;padding-bottom:14px;margin-bottom:14px}.paper strong{font:normal 64px Georgia}.paper code{font-size:14px}.bars{height:31px;margin-top:20px;background:repeating-linear-gradient(90deg,#242321 0 2px,transparent 2px 5px,#242321 5px 6px,transparent 6px 8px,#242321 8px 13px,transparent 13px 17px,#242321 17px 18px, transparent 18px 21px)}svg{width:100%;overflow:visible}.note{font-size:14px;color:#e5dfd6;line-height:1.5}.note b{margin-right:6px}details{border-top:var(--line)}summary{padding:20px 0;cursor:pointer}summary:after{content:'+'}details[open] summary:after{content:'−'}pre{white-space:pre-wrap;overflow-wrap:anywhere;color:#d3cec9;line-height:1.7}footer{margin:24px 0 46px;line-height:1.6}#export{color:#f4f0ea}table{width:100%;border-collapse:collapse;text-align:left;font-size:14px}td,th{padding:10px 3px;border-top:var(--line)}@media(max-width:740px){.grid{grid-template-columns:1fr}.scope{padding:14px;min-height:243px}.policy button{font-size:13px}.policy b{display:block;margin-bottom:7px}.paper strong{font-size:44px}header small{font-size:10px;text-align:right}nav{margin-top:18px}select{max-width:100%;width:100%}h1 em{display:block}p{font-size:15px;margin-bottom:12px}td,th{font-size:12px}.tag{font-size:10px}}
+.signal{display:grid;grid-template-columns:105px 1fr;border-top:var(--line);padding:10px 0;font:14px/1.55 Consolas,monospace;align-items:baseline}.signal span{overflow-wrap:anywhere}.signal:last-child{padding-bottom:19px}#liveProof{margin:22px 0 34px}#liveProof>.row{margin-bottom:12px}.capture{display:grid;grid-template-columns:2fr 1fr;gap:16px;align-items:center}.capture img{display:block;width:100%;border-radius:10px;cursor:zoom-in}.explain{padding:12px 20px}.explain h2{font-size:clamp(24px,2.5vw,35px);letter-spacing:-.04em;margin:10px 0}.explain p{font-size:16px;margin:0 0 14px}#totals{font:13px/1.6 Consolas,monospace;color:#ffaa79}select:focus-visible,button:focus-visible,a:focus-visible{outline:2px solid var(--o);outline-offset:3px}
+@media(max-width:850px){.capture{grid-template-columns:1fr}.explain{padding:3px}.signal{grid-template-columns:87px 1fr}.grid{grid-template-columns:1fr}#plot svg{display:none}.mobileStep{display:flex;justify-content:space-between;align-items:center;padding:12px 0;gap:6px;font:13px Consolas,monospace;border-bottom:var(--line)}.mobileStep:last-child{border:0}.mobileStep strong{font:inherit;color:#ffae81}.note{line-height:1.45}}@media(min-width:851px){.mobileStep{display:none}}
+
+.policy output{display:block;margin-top:11px;color:#ebdfd4;font:15px Consolas,monospace}
+.policy button:hover,.policy button:focus-visible{background:#ffffff09}
+.policy button[data-extra="true"] output{color:#ff9369}
+.policy button:focus-visible{outline:2px solid #ffb492}
+mark{background:#ff8758;color:#141414;border-radius:2px;padding:0 2px}
+@media(max-width:720px){
+header{height:54px}
+.policy output{font:12px/1.5 Arial,sans-serif;white-space:pre-line}
+.policy button{padding:12px 3px}
+.mobileStep{position:relative;padding-left:19px!important}
+.mobileStep:before{content:'';position:absolute;left:1px;top:calc(50% - 4px);width:7px;height:7px;border-radius:50%;background:#ff905b}
+.mobileStep:not(:last-child):after{content:'';position:absolute;left:4px;top:calc(50% + 4px);height:calc(100% - 7px);border-left:1px solid #a5705a}
+}
+#keys{font:15px/1.8 Consolas,monospace;border-block:var(--line);margin:12px 0;padding:12px 0}
+#keys span{float:right;color:#ffd3b4}
+#keys small{display:block;margin-bottom:6px}
+@media(max-width:720px){.policy output span{display:block;font-weight:bold;font-size:14px}.policy output i{display:none}.policy button{align-self:stretch}}
+</style>
+<header><strong><i>≪</i> TRACEBACK</strong><small>SOVIA &nbsp; / &nbsp; Purchase lab</small></header>
+<main><nav><select id="scenario" aria-label="Incident"></select><select id="mode" aria-label="Evidence source"></select></nav>
+<section aria-live="polite"><h1 id="title"></h1><p id="intro"></p></section>
+<div class="policy"><button><b>A</b>New key · fault</button><button><b>B</b>Reuse key</button><button><b>C</b>Check receipt</button></div>
+<div class="grid"><article class="scope"><div class="row"><small>Operation path</small><b id="calls"></b></div><div id="plot"></div><div class="note" id="finding"></div></article>
+<article class="paper"><div class="row"><small>Supplier ledger</small><small>UNITS / SIM</small></div><div id="paper"></div><div class="bars"></div></article></div>
+<section id="liveProof" hidden>
+<div class="row"><small>Sentry / Agent Activity</small><b>Recorded · T03</b></div>
+<div class="capture"><a id="zoom" target="_blank" rel="noopener"><img id="timeline" alt="Open recorded Sentry agent timeline"></a>
+<div class="explain"><small id="step"></small><h2 id="action"></h2><p id="reason"></p><div id="keys"></div><div id="totals"></div></div></div>
+</section>
+<details open><summary>Compare the same incident</summary><div id="compare"></div></details>
+<details><summary>Buyer journal · recorded sequence</summary><pre id="journal"></pre></details>
+<details open><summary>Model proposals &amp; tool results</summary><div id="evidence"></div></details><details><summary>Sentry SDK · span data</summary><pre id="trace"></pre></details>
+<footer class="row">Synthetic replay · No payments · Recorded evidence<button id="export">Save evidence ↓</button></footer></main>
+<script src="reviewed.js"></script><script src="evidence.js"></script><script src="matrix.js"></script><script src="trials.js"></script><script src="pilot.js"></script>
+<script>
+const $=id=>document.getElementById(id), buttons=Array.from(document.querySelectorAll('.policy button'))
+let arm='A', current
+const sel=$('scenario'),mode=$('mode')
+matrix.cases.forEach((c,i)=>sel.add(new Option('T'+String(i+1).padStart(2,'0')+'   /   '+c,i+1)))
+sel.value=3
+function modes(){
+ mode.replaceChildren(new Option('Scripted control','fixed'))
+ if(+sel.value===12) mode.options[0].text='Qwen T01 · usage removed'
+ if(+sel.value===3&&window.sentryRun)mode.add(new Option('Sentry · verified replay','confirmed'))
+ for(const [name,group] of [['Qwen · bounded tools',window.trials],['Qwen · initial pilot',window.pilot]]){
+ if(group&&+sel.value<=4)for(let k=0;k<3;k++)if(group.slice(k*12,k*12+12).filter(x=>x.case==sel.value).length===3)
+ mode.add(new Option(name+' / '+(k+1),(group===window.trials?'t':'p')+k))
+ }
+ if(+sel.value<=4 && mode.options.length>1)mode.selectedIndex=1;render()
+}
+const tokens=x=>{let chats=x.sdk?.spans.filter(s=>s.op==='gen_ai.chat');if(!chats?.length)return '—'
+ let n=chats.reduce((n,s)=>n+s.data['gen_ai.usage.input_tokens']+s.data['gen_ai.usage.output_tokens'],0);return Number.isFinite(n)?n:'Unknown'}
+function render(){
+ const k=+mode.value[1], cases=(mode.value==='confirmed'?sentryRun:mode.value==='fixed'?matrix.runs:(mode.value[0]==='t'?trials:pilot).slice(k*12,k*12+12)).filter(x=>x.case==sel.value).sort((a,b)=>a.arm.localeCompare(b.arm))
+ if(+sel.value===12){for(let i=0;i<cases.length;i++){const copy=structuredClone(trials.find(x=>x.case===1&&x.arm===cases[i].arm));copy.case=12;copy.fault="T01 replay with output usage removed";delete copy.sdk.spans.find(s=>s.op==="gen_ai.chat").data["gen_ai.usage.output_tokens"];cases[i]=copy}}
+ const r=current=cases.find(x=>x.arm===arm),n=r.receipts.length,twice=r.duplicates,keys=r.sends
+ buttons.forEach((b,i)=>{
+    b.setAttribute('aria-pressed','ABC'[i]===arm)
+    const row=cases[i],count=row.receipts.length,total=row.receipts.reduce((sum,x)=>sum+x[4],0)
+    const tag=b.querySelector('output')||document.createElement('output')
+    tag.replaceChildren(count+' receipt'+(count===1?'':'s'))
+    const divider=document.createElement('i'),units=document.createElement('span')
+    divider.textContent=' · ';units.textContent=total+' units'
+    tag.append(divider,units)
+    b.dataset.extra=String(total>row.orders*76)
+    b.append(tag)
+ })
+ $('title').innerHTML=(r.orders===2?'Two orders. ':'One order. ')+'<em>'+(r.case===5?'Revision conflict.':r.holds?'On hold.':twice||n===2?'Two receipts.':n?'One receipt.':'No receipt.')+'</em>'
+ $('intro').textContent=['The supplier returned a matching receipt. No retry was needed.','The first request never reached the supplier.','The supplier committed the order. The reply never arrived.','The order was committed before the receipt became searchable.','The supplier recorded v2. Only v1 was approved.','The supplier’s key guarantee expired before recovery.','Two buyers approved identical quantities under separate intents.','A simulated worker stopped after the supplier committed.','Two workers raced to recover a single pending order.','The approved terms changed during recovery.','Two notifications point to the same receipt.','The supplier can verify the purchase even when model usage is missing.'][r.case-1]
+ $('calls').textContent=keys.length+' send'+(keys.length===1?'':'s')+' · '+r.lookups+' read'+(r.lookups===1?'':'s')
+ const paths=r.journal.filter(l=>['retry','submit','lookup'].includes(l[2]))
+ let svg='<svg viewBox="0 0 640 183" role="img" aria-label="Tool calls in sequence">'
+ paths.forEach((l,j)=>{
+ let y=91+(j-(paths.length-1)/2)*56,hot=l[3].endsWith('X'),c=hot?'#ff7846':'#f3efe6'
+ const result=r.journal.slice(l[0]).find(e=>e[2]==='result')?.[4]||'Unknown'
+ svg+='<path d="M40 91 C130 91 118 '+y+' 200 '+y+' H580" fill="none" stroke="'+c+'" stroke-width="2" '+(l[2]==='lookup'?'stroke-dasharray="5 6"':'')+'/><circle cx="580" cy="'+y+'" r="6" fill="'+c+'"/><rect x="166" y="'+(y-17)+'" width="186" height="34" rx="17" fill="#181719" stroke="'+c+'"/><g font-family="monospace" font-size="18" fill="'+c+'"><text x="259" y="'+(y+6)+'" text-anchor="middle">'+l[2]+' '+l[3]+'</text><text x="568" y="'+(y-10)+'" text-anchor="end">'+result+'</text></g>'
+ })
+ $('plot').innerHTML=svg+'<circle cx="40" cy="91" r="19" fill="#161617" stroke="#ff7846"/><circle cx="40" cy="91" r="7" fill="#ff7846"/></svg>'
+ $('finding').innerHTML='<b>'+ (twice?'Divergence':r.holds?'Guard':'Finding')+'</b> '+(r.case===5?'Revision conflict. Check the supplier ledger before any further action.':twice?'The same intent switched from OP-01 to OP-01X. Both keys committed.':r.holds?r.journal.filter(l=>l[2]==='guard'||l[2]==='result').at(-1)[4]+'. Review required.':r.orders===2?'Equal quantities, separate approvals.':r.case===12?'One verified receipt. The replay omits a token count.':r.lookups&&keys.length===1?'Lookup recovered the receipt without another send.':r.case===2&&r.arm==='A'?'The first send did not arrive. A new key happened to work.':keys.length>1?'The retry kept the original key. Only one receipt exists.':r.case===11?'One receipt, delivered twice.':'One verified supplier effect.')
+ $('paper').innerHTML='<div class="row"><strong>0'+n+'</strong>distinct receipts</div>'+r.receipts.map(a=>'<div class="row"><code>R-'+String(a[0]).padStart(3,'0')+'</code><code>'+a[3]+' / v'+a[2]+'</code>'+a[4]+' units</div>').join('')
+ $('compare').innerHTML='<table><tr><th>Policy</th><th>Sends</th><th>Reads</th><th>Tokens</th><th>Result</th></tr>'+cases.map(x=>'<tr><td>'+x.arm+'</td><td>'+x.sends.length+'</td><td>'+x.lookups+'</td><td>'+tokens(x)+'</td><td>'+(x.case===5?'Conflict':x.holds?'Hold':x.duplicates?'Duplicate':'Verified')+'</td></tr>').join('')+'</table>'
+ $('journal').textContent=r.journal.map(l=>l.join('   ')).join('\n')
+ for (const l of paths) {
+   const step=document.createElement('div');step.className='mobileStep'
+   const name=document.createElement('strong');name.textContent=l[2]+' '+l[3]
+   if(l[3].endsWith('X')){name.textContent=name.textContent.slice(0,-1); const x=document.createElement('mark'); x.textContent='X'; name.append(x)}
+   step.append(name,r.journal.slice(l[0]).find(e=>e[2]==='result')?.[4]||'Unknown')
+   $('plot').append(step)
+ }
+ const verified=mode.value==='confirmed'
+ $('liveProof').hidden=!verified
+ if(verified){
+    $('zoom').href=$('timeline').src=arm+'.jpg'
+    $('timeline').alt='Sentry trace '+arm+' · '+(arm==='C'?'submit and lookup':'submit and retry')+' · open original'
+    $('step').textContent='Policy '+arm+' / Second tool call'
+    $('action').textContent={A:'A new key bought twice.',B:'Same key, one receipt.',C:'A read replaced a write.'}[arm]
+    $('reason').textContent={A:'The model proposed a retry. The application changed OP-01 to OP-01X. The supplier accepted both.',B:'The agent retried OP-01 within the supplier guarantee. The supplier returned the original receipt.',C:'A lookup found OP-01 before a retry. Try T02 to see what happens when the first request never arrives.'}[arm]
+    const tools=r.sdk.spans.filter(s=>s.op==='gen_ai.execute_tool').map(s=>s.data)
+    const box=$('keys'),caption=document.createElement('small')
+    caption.textContent='Recorded SDK attributes'
+    box.replaceChildren(caption)
+    for(const tool of tools){
+      const line=document.createElement('div'),alias=document.createElement('span')
+      line.textContent=tool['gen_ai.tool.name']
+      alias.textContent=tool.alias
+      if(tool.alias!==tools[0].alias)alias.style.color='#ff8758'
+      line.append(alias);box.append(line)
+    }
+    $('totals').textContent='2 model calls · '+tokens(r)+' tokens · '+(r.elapsed_ms/1000).toFixed(2)+' s local'
+ }
+ showTrace(r)
+ $('trace').textContent=r.sdk?JSON.stringify(r.sdk,null,2):'No model trace in this scripted case. Choose a Qwen replay in T01–T04.'
+}
+buttons.forEach((b,i)=>b.onclick=()=>{arm='ABC'[i];render()})
+$('export').onclick=()=>{const a=document.createElement('a');a.href=URL.createObjectURL(new Blob([JSON.stringify(current,null,2)],{type:'application/json'}));a.download='incident-'+current.case+'-'+arm+'.json';a.click();setTimeout(()=>URL.revokeObjectURL(a.href),1000)}
+sel.onchange=modes;mode.onchange=render;modes()
+</script></html>
+
