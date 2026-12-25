@@ -96,3 +96,9 @@ Preserve T01–T12. Vary delivery, acknowledgement loss, restart, delayed lookup
 Use a pinned [Quality Engine](https://github.com/hibi89/IL-LABS-Quality-Engine/tree/1fe661d13bad958cc5a2d41b6db4788e0ecdbf70) as an offline planner. No runtime dependency. The ordinary regression suite runs without QE. Keep policy 7 as the engine default. The [W07 study](https://github.com/hibi89/IL-LABS-Quality-Engine/blob/1fe661d13bad958cc5a2d41b6db4788e0ecdbf70/docs/QE-W07.md) does not establish a general advantage for M.
 
 Compare BASE pairwise with M under eight exploration calls per arm plus up to four confirmation calls. BASE here is distinct from policy 7. Audit each plan before use. Record rejected plans, actual calls, rows, coverage changes and replay evidence. A causal replay changes one variable from a fixed starting state. Never count coverage as detected defects. Missing engine, invalid plan or missing oracle leaves extra validation unverified.
+
+## Optional offline investigation ranking
+
+Deferred until independent incidents exist. At the first timeout, freeze the send count, elapsed time and prior tool availability. Rank which cases an investigator should inspect first. Label duplicate effects later using independent supplier receipts. Never use later receipts as features or infer delivery from a risk score.
+
+Compare chronological review and a simple retry-count rule at the same review budget on later, unseen incident families. Measure confirmed duplicates found in the first k reviews, false alerts and review cost. Group all policy replays of one fault together. Repeated scripted cases cannot establish predictive value. Keep T01–T12, QE, dispatch permissions and reconciliation unchanged. Without evidence use the original journal order.
